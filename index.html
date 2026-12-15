@@ -158,25 +158,56 @@
   </div>
 </section>
 
-    <section class="section" id="projects">
-      <div class="section-heading reveal"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects I've <span>built.</span></h2><p>Selected projects from my development journey.</p></div>
-      <div class="projects-grid">
-        <article class="project-card reveal">
-          <a class="project-image" href="https://saran9176.github.io/My-Portfolio/" target="_blank" rel="noopener"><img src="assets/images/project-portfolio.png" alt="Preview of Saran's personal portfolio"></a>
-          <div class="project-body"><p class="project-number">PROJECT 01</p><h3>Personal Developer Portfolio</h3>
-            <p>A responsive portfolio website to showcase my profile, technical skills, education, projects and contact details.</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <a href="https://saran9176.github.io/My-Portfolio/" target="_blank" rel="noopener">Live Project ↗</a>
+    <section class="section projects-section" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SELECTED WORK</p>
+        <h2>Projects I've <span>built.</span></h2>
+        <p>Explore my projects through a 3D holographic showcase.</p>
+      </div>
+
+      <div class="holo-projector reveal" aria-label="3D holographic project showcase">
+        <div class="project-beam project-beam-left"></div>
+        <div class="project-beam project-beam-right"></div>
+        <div class="project-beam project-beam-core"></div>
+        <div class="project-stage">
+          <div class="holo-project-card" data-index="0">
+            <div class="holo-art art-employee"><span class="art-orbit"></span><span class="art-window"><i></i><i></i><i></i><b>EMPLOYEE<br>MANAGEMENT</b></span><span class="art-user">♙</span></div>
+            <div class="holo-project-info"><p class="project-number">01 / WEB APP</p><h3>Employee Management System</h3><p>Manage employee records through a clean web interface.</p><div class="tags"><span>React</span><span>Node.js</span><span>Express</span></div><a href="https://saran9176.github.io/Employee-Management-System--/" target="_blank" rel="noopener">Explore Project ↗</a></div>
           </div>
-        </article>
-        <article class="project-card reveal">
-          <a class="project-image photo-locker-preview" href="https://saran9176.github.io/photo_locker/" target="_blank" rel="noopener"><img src="assets/images/project-photo-locker.png" alt="Preview of Saran's Photo Locker project"></a>
-          <div class="project-body"><p class="project-number">PROJECT 02</p><h3>Photo Locker</h3>
-            <p>A secure photo storage app built with React and Vite. Uses browser IndexedDB for local photo storage with PIN-based lock protection. Version-controlled with Git and GitHub, and deployed to GitHub Pages using gh-pages.</p>
-            <div class="tags"><span>React</span><span>Vite</span><span>IndexedDB</span><span>GitHub Pages</span></div>
-            <a href="https://saran9176.github.io/photo_locker/" target="_blank" rel="noopener">Live Project ↗</a>
+
+          <div class="holo-project-card" data-index="1">
+            <div class="holo-art art-photo"><span class="photo-frame"><i>▧</i><b>PHOTO<br>LOCKER</b></span><span class="photo-lock">⌑</span><span class="art-orbit"></span></div>
+            <div class="holo-project-info"><p class="project-number">02 / PRIVACY APP</p><h3>Photo Locker</h3><p>A private photo vault with local browser storage and PIN protection.</p><div class="tags"><span>React</span><span>IndexedDB</span><span>Vite</span></div><a href="https://saran9176.github.io/photo_locker/" target="_blank" rel="noopener">Explore Project ↗</a></div>
           </div>
-        </article>
+
+          <div class="holo-project-card" data-index="2">
+            <div class="holo-art art-expense"><span class="expense-ring">₹</span><span class="expense-bars"><i></i><i></i><i></i><i></i></span><span class="expense-line">↗</span></div>
+            <div class="holo-project-info"><p class="project-number">03 / FINANCE APP</p><h3>Expense Tracker</h3><p>Track expenses and understand spending with a simple dashboard.</p><div class="tags"><span>React</span><span>JavaScript</span><span>CSS</span></div><a href="https://saran9176.github.io/expense-tracker/" target="_blank" rel="noopener">Explore Project ↗</a></div>
+          </div>
+
+          <div class="holo-project-card" data-index="3">
+            <div class="holo-art art-weather"><span class="weather-sun">☼</span><span class="weather-cloud">☁</span><span class="weather-wave"></span><span class="weather-temp">24°</span></div>
+            <div class="holo-project-info"><p class="project-number">04 / WEATHER APP</p><h3>SkyCast</h3><p>A weather dashboard presenting current conditions and forecasts.</p><div class="tags"><span>React</span><span>API</span><span>CSS</span></div><a href="https://saran9176.github.io/skycast-weather/" target="_blank" rel="noopener">Explore Project ↗</a></div>
+          </div>
+
+          <div class="holo-project-card" data-index="4">
+            <div class="holo-art art-notes"><span class="note-sheet"><i></i><i></i><i></i><b>NOTE<br>FLOW</b></span><span class="note-pen">✎</span><span class="art-orbit"></span></div>
+            <div class="holo-project-info"><p class="project-number">05 / PRODUCTIVITY</p><h3>Note Flow</h3><p>A lightweight notes app for capturing and organizing ideas.</p><div class="tags"><span>React</span><span>JavaScript</span><span>CSS</span></div><a href="https://saran9176.github.io/notes-keeper/" target="_blank" rel="noopener">Explore Project ↗</a></div>
+          </div>
+        </div>
+        <div class="project-emitter"><span class="emitter-core"></span><span class="emitter-label">HOLO / PROJECTOR</span></div>
+        <div class="project-controls">
+          <button class="project-nav" id="projectPrev" type="button" aria-label="Previous project">←</button>
+          <div class="project-dots" id="projectDots" aria-label="Choose project">
+            <button type="button" aria-label="Show Employee Management System" data-go="0"></button>
+            <button type="button" aria-label="Show Photo Locker" data-go="1"></button>
+            <button type="button" aria-label="Show Expense Tracker" data-go="2"></button>
+            <button type="button" aria-label="Show SkyCast" data-go="3"></button>
+            <button type="button" aria-label="Show Note Flow" data-go="4"></button>
+          </div>
+          <button class="project-nav" id="projectNext" type="button" aria-label="Next project">→</button>
+        </div>
+        <p class="project-hint">AUTO ROTATION · USE ARROWS TO EXPLORE</p>
       </div>
     </section>
 
