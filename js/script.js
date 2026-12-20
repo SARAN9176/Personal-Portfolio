@@ -42,6 +42,7 @@ const typingElement = document.getElementById("typing");
 const roles = [
   "Web Developer",
   "Frontend Developer",
+  "MCA Student",
   "BCA Graduate"
 ];
 
@@ -207,6 +208,7 @@ if (
 
   const prev = document.getElementById("projectPrev");
   const next = document.getElementById("projectNext");
+  const counter = document.getElementById("projectCounter");
 
   if (!stage || cards.length === 0) return;
 
@@ -290,6 +292,11 @@ if (
         String(abs >= 0.5)
       );
     });
+
+    if (counter) {
+      counter.textContent =
+        `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
 
     dots.forEach((dot, index) => {
       dot.classList.toggle(
@@ -449,6 +456,24 @@ if (
     stopDragging
   );
 
+
+  // Keyboard support when the showcase is in view
+  document.addEventListener("keydown", event => {
+    const rect = stage.getBoundingClientRect();
+    const showcaseInView = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!showcaseInView) return;
+    if (event.key === "ArrowLeft") goTo(activeIndex - 1);
+    if (event.key === "ArrowRight") goTo(activeIndex + 1);
+  });
+
+  // Pause auto-rotation while the tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      clearInterval(autoTimer);
+    } else if (!isDragging) {
+      restartAuto();
+    }
+  });
 
   // INITIALIZE
   renderCarousel();
