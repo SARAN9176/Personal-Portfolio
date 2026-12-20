@@ -192,291 +192,133 @@ if (
 
 
 // ==========================================
-// 8. 3D HOLOGRAPHIC PROJECT CAROUSEL
+// 8. WIRED SETS PROJECT SHOWCASE
+// Hanging wires, gentle sway, cursor tilt,
+// tune-in hover/focus and mobile dot carousel
 // ==========================================
 
 (() => {
-  const stage = document.querySelector(".project-stage");
+  const stage = document.getElementById("wiredStage");
+  const grid = document.getElementById("wiredGrid");
+  const svg = document.getElementById("wiredLines");
+  const wraps = [...document.querySelectorAll(".wired-set-wrap")];
+  const sets = [...document.querySelectorAll(".wired-set")];
+  const dots = [...document.querySelectorAll("#wiredDots button")];
 
-  const cards = [
-    ...document.querySelectorAll(".holo-project-card")
-  ];
-
-  const dots = [
-    ...document.querySelectorAll("#projectDots button")
-  ];
-
-  const prev = document.getElementById("projectPrev");
-  const next = document.getElementById("projectNext");
-  const counter = document.getElementById("projectCounter");
-
-  if (!stage || cards.length === 0) return;
-
-  let activeIndex = 0;
-  let activePosition = 0;
-
-  let autoTimer = null;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartPosition = 0;
+  if (!stage || !grid || sets.length === 0) return;
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-
-  // RENDER 3D CARDS
-  function renderCarousel() {
-    const total = cards.length;
-
-    cards.forEach((card, index) => {
-      let offset = index - activePosition;
-
-      if (offset > total / 2) {
-        offset -= total;
-      }
-
-      if (offset < -total / 2) {
-        offset += total;
-      }
-
-      const abs = Math.abs(offset);
-
-      const x = offset * 245;
-      const rotateY = offset * -28;
-
-      const scale =
-        abs < 0.01
-          ? 1
-          : Math.max(0.68, 1 - abs * 0.13);
-
-      const z =
-        abs < 0.01
-          ? 80
-          : -abs * 90;
-
-      const opacity =
-        abs > 2
-          ? 0
-          : abs < 0.01
-            ? 1
-            : 0.72 - abs * 0.12;
-
-      card.style.transform =
-        `translateX(calc(-50% + ${x}px)) ` +
-        `translateZ(${z}px) ` +
-        `rotateY(${rotateY}deg) ` +
-        `scale(${scale})`;
-
-      card.style.opacity = opacity;
-
-      card.style.filter =
-        abs < 0.01
-          ? "none"
-          : "saturate(.72) brightness(.72)";
-
-      card.style.zIndex = String(
-        20 - Math.round(abs * 2)
-      );
-
-      card.style.pointerEvents =
-        abs < 0.5 ? "auto" : "none";
-
-      card.classList.toggle(
-        "is-active",
-        abs < 0.5
-      );
-
-      card.setAttribute(
-        "aria-hidden",
-        String(abs >= 0.5)
-      );
+  function setActive(index) {
+    sets.forEach((set, i) => {
+      set.classList.toggle("is-active", i === index);
     });
-
-    if (counter) {
-      counter.textContent =
-        `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-
-    dots.forEach((dot, index) => {
-      dot.classList.toggle(
-        "active",
-        index === activeIndex
-      );
-
-      dot.setAttribute(
-        "aria-current",
-        index === activeIndex ? "true" : "false"
-      );
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+      dot.setAttribute("aria-current", i === index ? "true" : "false");
     });
   }
 
-
-  // GO TO PROJECT
-  function goTo(index) {
-    activeIndex =
-      (index + cards.length) % cards.length;
-
-    activePosition = activeIndex;
-
-    renderCarousel();
-    restartAuto();
-  }
-
-
-  // AUTO ROTATION
-  function restartAuto() {
-    clearInterval(autoTimer);
-
-    if (!reducedMotion && !isDragging) {
-      autoTimer = setInterval(() => {
-        activeIndex =
-          (activeIndex + 1) % cards.length;
-
-        activePosition = activeIndex;
-
-        renderCarousel();
-      }, 4200);
-    }
-  }
-
-
-  // PREVIOUS BUTTON
-  prev?.addEventListener("click", () => {
-    goTo(activeIndex - 1);
+  sets.forEach((set, index) => {
+    set.addEventListener("pointerenter", () => setActive(index));
+    set.addEventListener("focusin", () => setActive(index));
+    set.addEventListener("click", event => {
+      if (window.matchMedia("(hover: none)").matches &&
+          !set.classList.contains("is-active") &&
+          !event.target.closest("a")) {
+        setActive(index);
+      }
+    });
   });
 
+  function drawWires() {
+    if (!svg || window.innerWidth <= 640) return;
+    const stageRect = stage.getBoundingClientRect();
+    const originX = stageRect.width / 2;
+    const originY = 0;
 
-  // NEXT BUTTON
-  next?.addEventListener("click", () => {
-    goTo(activeIndex + 1);
-  });
+    svg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
+    svg.innerHTML = wraps.map(wrap => {
+      const rect = wrap.getBoundingClientRect();
+      const x = rect.left - stageRect.left + rect.width / 2;
+      const y = rect.top - stageRect.top;
+      return `<line x1="${originX}" y1="${originY}" x2="${x}" y2="${y}"></line>`;
+    }).join("");
+  }
 
+  let wireFrame = null;
+  function scheduleWires() {
+    cancelAnimationFrame(wireFrame);
+    wireFrame = requestAnimationFrame(drawWires);
+  }
 
-  // DOT NAVIGATION
+  window.addEventListener("resize", scheduleWires);
+  window.addEventListener("load", scheduleWires);
+  scheduleWires();
+  setTimeout(scheduleWires, 350);
+
+  if (!reducedMotion && window.matchMedia("(pointer:fine)").matches) {
+    let tiltFrame = null;
+    stage.addEventListener("pointermove", event => {
+      cancelAnimationFrame(tiltFrame);
+      tiltFrame = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - .5;
+        const py = (event.clientY - rect.top) / rect.height - .5;
+        sets.forEach((set, index) => {
+          const column = index % 3;
+          const baseY = (column - 1) * -3;
+          set.style.setProperty("--ry", `${baseY + px * 10}deg`);
+          set.style.setProperty("--rx", `${py * -6}deg`);
+        });
+      });
+    });
+
+    stage.addEventListener("pointerleave", () => {
+      sets.forEach(set => {
+        set.style.setProperty("--rx", "0deg");
+        set.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
   dots.forEach(dot => {
     dot.addEventListener("click", () => {
       const index = Number(dot.dataset.go);
-
-      if (Number.isFinite(index)) {
-        goTo(index);
-      }
+      const wrap = wraps[index];
+      if (!wrap) return;
+      setActive(index);
+      wrap.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "nearest",
+        inline: "center"
+      });
     });
   });
 
+  let scrollFrame = null;
+  grid.addEventListener("scroll", () => {
+    if (window.innerWidth > 640) return;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(() => {
+      const gridRect = grid.getBoundingClientRect();
+      let closest = 0;
+      let closestDistance = Infinity;
+      wraps.forEach((wrap, index) => {
+        const rect = wrap.getBoundingClientRect();
+        const distance = Math.abs(
+          rect.left + rect.width / 2 - (gridRect.left + gridRect.width / 2)
+        );
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closest = index;
+        }
+      });
+      setActive(closest);
+    });
+  }, { passive: true });
 
-  // PAUSE WHEN HOVERING
-  stage.addEventListener("mouseenter", () => {
-    clearInterval(autoTimer);
-  });
-
-  stage.addEventListener("mouseleave", () => {
-    if (!isDragging) restartAuto();
-  });
-
-
-  // PAUSE WHEN FOCUSED
-  stage.addEventListener("focusin", () => {
-    clearInterval(autoTimer);
-  });
-
-  stage.addEventListener("focusout", () => {
-    if (!isDragging) restartAuto();
-  });
-
-
-  // ==========================================
-  // TOUCH + MOUSE DRAG ROTATION
-  // ==========================================
-
-  stage.style.touchAction = "pan-y";
-
- 
-  stage.addEventListener("pointerdown", event => {
-  // Allow project links and buttons to work normally
-  if (event.target.closest("a, button")) {
-    return;
-  }
-
-  if (event.pointerType === "mouse" && event.button !== 0) {
-    return;
-  }
-
-  isDragging = true;
-  dragStartX = event.clientX;
-  dragStartPosition = activePosition;
-
-  clearInterval(autoTimer);
-  stage.classList.add("is-dragging");
-
-  stage.setPointerCapture(event.pointerId);
-  });
-
-
-  stage.addEventListener("pointermove", event => {
-    if (!isDragging) return;
-
-    const deltaX = event.clientX - dragStartX;
-
-    activePosition =
-      dragStartPosition - deltaX / 245;
-
-    const total = cards.length;
-
-    activePosition =
-      ((activePosition % total) + total) % total;
-
-    renderCarousel();
-  });
-
-
-  function stopDragging() {
-    if (!isDragging) return;
-
-    isDragging = false;
-
-    activeIndex =
-      Math.round(activePosition) % cards.length;
-
-    activePosition = activeIndex;
-
-    stage.classList.remove("is-dragging");
-
-    renderCarousel();
-    restartAuto();
-  }
-
-
-  stage.addEventListener("pointerup", stopDragging);
-
-  stage.addEventListener("pointercancel", stopDragging);
-
-  stage.addEventListener(
-    "lostpointercapture",
-    stopDragging
-  );
-
-
-  // Keyboard support when the showcase is in view
-  document.addEventListener("keydown", event => {
-    const rect = stage.getBoundingClientRect();
-    const showcaseInView = rect.top < window.innerHeight && rect.bottom > 0;
-    if (!showcaseInView) return;
-    if (event.key === "ArrowLeft") goTo(activeIndex - 1);
-    if (event.key === "ArrowRight") goTo(activeIndex + 1);
-  });
-
-  // Pause auto-rotation while the tab is hidden
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearInterval(autoTimer);
-    } else if (!isDragging) {
-      restartAuto();
-    }
-  });
-
-  // INITIALIZE
-  renderCarousel();
-  restartAuto();
-
+  setActive(0);
 })();
