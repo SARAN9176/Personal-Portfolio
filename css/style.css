@@ -421,6 +421,11 @@ a{color:inherit;text-decoration:none}#particles{position:fixed;inset:0;width:100
   margin:0 auto;
   perspective:1200px;
   outline:none;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
 }
 .about-id-inner {
   position:relative;
@@ -429,8 +434,7 @@ a{color:inherit;text-decoration:none}#particles{position:fixed;inset:0;width:100
   transform-style:preserve-3d;
   transition:transform .8s cubic-bezier(.2,.75,.25,1);
 }
-.about-id-card:hover .about-id-inner,
-.about-id-card:focus-visible .about-id-inner { transform:rotateY(180deg); }
+.about-id-card.is-flipped .about-id-inner { transform:rotateY(180deg); }
 .about-id-face {
   position:absolute;
   inset:0;
