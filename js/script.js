@@ -40,8 +40,7 @@ document.querySelectorAll("#navLinks a").forEach(link => {
 const typingElement = document.getElementById("typing");
 
 const roles = [
-  "Web Developer",
-  "Frontend Developer",
+  "Full Stack Web Developer",
   "MCA Student",
   "BCA Graduate"
 ];
