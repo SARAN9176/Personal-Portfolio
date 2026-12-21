@@ -322,3 +322,22 @@ if (
 
   setActive(0);
 })();
+
+
+// 9. SARAN ID CARD TAP / CLICK FLIP
+(() => {
+  const idCard = document.querySelector(".about-id-card");
+  if (!idCard) return;
+
+  function toggleIdCard() {
+    const isFlipped = idCard.classList.toggle("is-flipped");
+    idCard.setAttribute("aria-pressed", String(isFlipped));
+  }
+
+  idCard.addEventListener("click", toggleIdCard);
+  idCard.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    if (!event.repeat) toggleIdCard();
+  });
+})();
